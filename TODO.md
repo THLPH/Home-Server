@@ -41,12 +41,11 @@ Progress tracker for `chromebox1` (Debian 13 Trixie).
 - [x] Open UFW port `8096/tcp` for LAN playback (`192.168.1.0/24`)
 - [ ] Complete Jellyfin web wizard (`http://192.168.1.10:8096`), enable Intel QuickSync/VAAPI in Dashboard → Transcoding, and add media libraries
 
-## Phase 5: DNS & Core Network Control (AdGuard Home + AT&T DHCP/IPv6)
+## Phase 5: DNS & Core Network Control (AdGuard Home)
 - [x] Deploy AdGuard Home via Docker Compose (`/srv/docker/adguardhome`, `network_mode: host`)
-- [x] Open required UFW rules (DNS `53/tcp+udp`, DHCP `67/udp` on `eno0`, Web UI `80/tcp`, Setup `3000/tcp`)
-- [ ] Complete AdGuard Home setup wizard (`http://192.168.1.10:3000`), set encrypted upstream DNS, and enable HaGeZi Multi PRO blocklist
-- [ ] Enable AdGuard Home DHCP (`192.168.1.64–250`, gateway `192.168.1.254`) and disable DHCP + LAN IPv6 on AT&T gateway (`http://192.168.1.254`)
-- [ ] Verify client lease renewal and ad-blocking across LAN devices (and optionally set Tailscale Global Nameserver)
+- [x] Open required UFW rules (DNS `53/tcp+udp`, DHCP `67/udp` on `eno0`, Web UI `80/tcp`; temporary setup port `3000/tcp` removed after wizard)
+- [x] Complete AdGuard Home setup wizard (`http://192.168.1.10`), encrypted Cloudflare DoH upstream, and verify DNS resolution & ad-blocking (`doubleclick.net` → `0.0.0.0`)
+- [ ] *(Deferred / Optional)* Enable AdGuard Home DHCP (`eno0`, `192.168.1.64–250`) and disable DHCP + LAN IPv6 on AT&T gateway (`http://192.168.1.254`), or set Tailscale Global Nameserver / manual Windows DNS (`192.168.1.10`)
 
 ## Phase 6: Remote Access (Tailscale) (Completed)
 - [x] Install (`1.106.6`) and authenticate Tailscale on `chromebox1`

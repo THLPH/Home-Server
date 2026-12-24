@@ -37,7 +37,7 @@ Documentation, configuration, and progress tracking for converting a repurposed 
 - [x] Mounted 8 TB USB NTFS drive (`Archive`) persistently at `/mnt/nas` (`ntfs3`, `nofail`, `noatime`), configured 20-minute idle spindown (`hd-idle`), and deployed Samba (`\\192.168.1.10\Archive`) restricted to LAN via UFW.
 - [x] Deployed Jellyfin in Docker (`/srv/docker/jellyfin`) with read-only `/media` NAS mount and verified Intel Quick Sync (`iHD` VA-API) hardware transcoding.
 - [x] Installed and authenticated Tailscale (`1.106.6`) with `tailscale0` allowed in UFW for secure remote SSH, Samba, and Jellyfin access.
-- [x] Deployed AdGuard Home in Docker (`/srv/docker/adguardhome`, `network_mode: host`) with LAN DNS/DHCP/UI UFW rules.
+- [x] Deployed and verified AdGuard Home in Docker (`/srv/docker/adguardhome`, `network_mode: host`) with encrypted Cloudflare DoH upstream and active ad-blocking (DHCP handover deferred for later).
 
 See [TODO.md](TODO.md) for the full phase-by-phase deployment checklist.
 
