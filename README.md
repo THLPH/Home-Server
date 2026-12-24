@@ -35,6 +35,7 @@ Documentation, configuration, and progress tracking for converting a repurposed 
 - [x] Configured wired Gigabit Ethernet (`eno0`) with static IP `192.168.1.10/24` and disabled Wi-Fi (`wlp2s0`).
 - [x] Installed Docker Engine (`29.10.2`) and Docker Compose (`v5.8.1`), and initialized `/srv/docker/` for service stacks.
 - [x] Mounted 8 TB USB NTFS drive (`Archive`) persistently at `/mnt/nas` (`ntfs3`, `nofail`, `noatime`), configured 20-minute idle spindown (`hd-idle`), and deployed Samba (`\\192.168.1.10\Archive`) restricted to LAN via UFW.
+- [x] Deployed Jellyfin in Docker (`/srv/docker/jellyfin`) with read-only `/media` NAS mount and verified Intel Quick Sync (`iHD` VA-API) hardware transcoding.
 
 See [TODO.md](TODO.md) for the full phase-by-phase deployment checklist.
 
@@ -48,7 +49,8 @@ See [TODO.md](TODO.md) for the full phase-by-phase deployment checklist.
 ├── docs/
 │   ├── 01-firmware-flashing.md   # CH341A SPI flashing & MrChromebox UEFI setup
 │   ├── 02-debian-base-setup.md   # Debian 13 minimal install, mDNS, UFW, Fail2ban, updates
-│   └── 03-nas-and-samba.md       # 8 TB USB NTFS mount, hd-idle spindown, Samba LAN share
+│   ├── 03-nas-and-samba.md       # 8 TB USB NTFS mount, hd-idle spindown, Samba LAN share
+│   └── 04-jellyfin.md            # Jellyfin Docker Compose & Intel Quick Sync setup
 ├── configs/
 │   ├── network/                  # Sanitized network interface configs
 │   ├── pihole/                   # Sanitized Pi-hole Docker Compose configs

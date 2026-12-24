@@ -1,0 +1,22 @@
+# /srv/docker/jellyfin/docker-compose.yml
+# Jellyfin media server with Intel Quick Sync (VA-API / iHD) hardware transcoding.
+# Config & cache live on the internal M.2 SSD; NAS media is mounted read-only (:ro).
+
+services:
+  jellyfin:
+    image: jellyfin/jellyfin:latest
+    container_name: jellyfin
+    user: "1000:1000"
+    group_add:
+      - "992" # host 'render' group GID for /dev/dri/renderD128
+    restart: unless-stopped
+    ports:
+      - "8096:8096"
+    devices:
+      - /dev/dri:/dev/dri
+    volumes:
+      - /srv/docker/jellyfin/config:/config
+      - /srv/docker/jellyfin/cache:/cache
+      - /mnt/nas:/media:ro
+    environment:
+      - TZ=America/New_York

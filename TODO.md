@@ -32,14 +32,14 @@ Progress tracker for `chromebox1` (Debian 13 Trixie).
 - [x] Configure persistent UUID mount in `/etc/fstab` (`/mnt/nas`, `nofail`, `noatime`)
 - [x] Install and configure `hd-idle` (20-minute SCSI spindown for 8 TB USB HDD only)
 - [x] Install and configure Samba share (`Archive`) + LAN-only UFW rule (`445/tcp` from `192.168.1.0/24`)
-- [ ] Set Samba password (`sudo smbpasswd -a <user>`) and verify LAN read/write from Windows (`\\192.168.1.10\Archive`)
+- [x] Set Samba password (`sudo smbpasswd -a <user>`) and verify LAN read/write from Windows (`\\192.168.1.10\Archive`)
 - [ ] *(Optional)* Swap to a USB 3.0/3.2 (5 Gbps+) data cable for faster bulk transfers (currently `480M`)
 
 ## Phase 4: Media Streaming (Jellyfin)
-- [ ] Deploy Jellyfin via Docker Compose pointing to NAS media directories
-- [ ] Pass `/dev/dri` into the container for Intel Quick Sync (VA-API) hardware transcoding
-- [ ] Open UFW port `8096/tcp` for LAN playback
-- [ ] Verify playback and hardware transcoding from client devices
+- [x] Deploy Jellyfin via Docker Compose (`/srv/docker/jellyfin`) with `/mnt/nas:/media:ro`
+- [x] Pass `/dev/dri` (`render` GID `992`) and verify Intel `iHD` VA-API inside container
+- [x] Open UFW port `8096/tcp` for LAN playback (`192.168.1.0/24`)
+- [ ] Complete Jellyfin web wizard (`http://192.168.1.10:8096`), enable Intel QuickSync/VAAPI in Dashboard → Transcoding, and add media libraries
 
 ## Phase 5: DNS & Core Network Control (Pi-hole + AT&T DHCP/IPv6)
 - [ ] Deploy Pi-hole via Docker Compose
