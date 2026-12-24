@@ -13,7 +13,7 @@ Documentation, configuration, and progress tracking for converting a repurposed 
 | **OS Storage** | WD Blue SA510 M.2 2280 2 TB SSD (`ext4` on `/`, `vfat` on `/boot/efi`) |
 | **NAS Storage** | Seagate BarraCuda 8 TB (`ST8000DM004`) in JMicron `JMS551` USB enclosure |
 | **Operating System** | Debian GNU/Linux 13 (`trixie`) minimal (`6.12.122+deb13-amd64`) |
-| **Hostname / LAN** | `chromebox1` (`chromebox1.local`) on `192.168.1.0/24` (gateway `192.168.1.254`) |
+| **Hostname / LAN** | `chromebox1` (`chromebox1.local`) — static `192.168.1.10/24` on `eno0` (1 Gbps, gw `192.168.1.254`) |
 
 ## Planned Roles & Services
 
@@ -32,6 +32,7 @@ Documentation, configuration, and progress tracking for converting a repurposed 
 - [x] Installed Debian 13 (Trixie) minimal on the internal 2 TB M.2 SSD.
 - [x] Enabled mDNS (`avahi-daemon`) for `.local` discovery.
 - [x] Installed base admin/monitoring utilities and hardened the host (`ufw`, `fail2ban`, `unattended-upgrades`, SSH key auth).
+- [x] Configured wired Gigabit Ethernet (`eno0`) with static IP `192.168.1.10/24` and disabled Wi-Fi (`wlp2s0`).
 
 See [TODO.md](TODO.md) for the full phase-by-phase deployment checklist.
 
@@ -46,6 +47,7 @@ See [TODO.md](TODO.md) for the full phase-by-phase deployment checklist.
 │   ├── 01-firmware-flashing.md   # CH341A SPI flashing & MrChromebox UEFI setup
 │   └── 02-debian-base-setup.md   # Debian 13 minimal install, mDNS, UFW, Fail2ban, updates
 ├── configs/
+│   ├── network/                  # Sanitized network interface configs
 │   ├── pihole/                   # Sanitized Pi-hole Docker Compose configs
 │   ├── jellyfin/                 # Sanitized Jellyfin Docker Compose configs
 │   ├── samba/                    # NAS share configs

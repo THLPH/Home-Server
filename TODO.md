@@ -16,10 +16,10 @@ Progress tracker for `chromebox1` (Debian 13 Trixie).
 - [x] Configure SSH key-based authentication
 
 ## Phase 1: Wired Ethernet & Static IP
-- [ ] Configure `eno0` in `/etc/network/interfaces` with a static IPv4 on `192.168.1.0/24` (outside AT&T DHCP range `.64–.253`, e.g., `192.168.1.10`)
-- [ ] Verify Ethernet connectivity and disable Wi-Fi (`wlp2s0`) once confirmed
-- [ ] Verify persistence across reboot
-- [ ] Save sanitized network config to `configs/`
+- [x] Configure `eno0` in `/etc/network/interfaces.d/eno0` with static IPv4 `192.168.1.10/24` (1 Gbps, outside AT&T DHCP range `.64–.253`)
+- [x] Verify Ethernet SSH connectivity and disable Wi-Fi (`wlp2s0`)
+- [ ] Verify network persistence across reboot
+- [x] Save sanitized network config to `configs/network/eno0`
 
 ## Phase 2: Docker & Docker Compose
 - [ ] Install Docker Engine and Docker Compose plugin from official Debian repo
