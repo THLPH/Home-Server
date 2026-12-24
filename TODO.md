@@ -27,12 +27,13 @@ Progress tracker for `chromebox1` (Debian 13 Trixie).
 - [x] Create `/srv/docker/{pihole,jellyfin}` layout for service stacks
 
 ## Phase 3: 8 TB USB NAS Provisioning
-- [x] Connect 8 TB Seagate HDD (`ST8000DM004`) via JMicron `JMS551` USB enclosure and verify detection (`/dev/sdb`, currently `ntfs`)
-- [ ] Confirm USB 3.0 port/cable for full transfer speeds (currently enumerated on USB 2.0 bus)
-- [ ] Inspect existing data on `/dev/sdb2` (`ntfs`) and decide whether to keep NTFS or reformat to `ext4` (leave internal OS drive `/` untouched)
-- [ ] Configure persistent UUID mount in `/etc/fstab` (with `nofail`)
-- [ ] Install and configure Samba shares + UFW rules (`445/tcp`)
-- [ ] Verify permissions and LAN read/write performance
+- [x] Connect 8 TB Seagate HDD (`ST8000DM004`) via JMicron `JMS551` USB enclosure and verify detection (`/dev/sdb`, `ntfs`, `uas` driver)
+- [x] Inspect `/dev/sdb2` (`Archive`) read-only and keep existing NTFS data intact via kernel `ntfs3` (internal OS drive `/` untouched)
+- [x] Configure persistent UUID mount in `/etc/fstab` (`/mnt/nas`, `nofail`, `noatime`)
+- [x] Install and configure `hd-idle` (20-minute SCSI spindown for 8 TB USB HDD only)
+- [x] Install and configure Samba share (`Archive`) + LAN-only UFW rule (`445/tcp` from `192.168.1.0/24`)
+- [ ] Set Samba password (`sudo smbpasswd -a <user>`) and verify LAN read/write from Windows (`\\192.168.1.10\Archive`)
+- [ ] *(Optional)* Swap to a USB 3.0/3.2 (5 Gbps+) data cable for faster bulk transfers (currently `480M`)
 
 ## Phase 4: Media Streaming (Jellyfin)
 - [ ] Deploy Jellyfin via Docker Compose pointing to NAS media directories

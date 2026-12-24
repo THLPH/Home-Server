@@ -1,0 +1,7 @@
+# Sanitized /etc/default/hd-idle for chromebox1
+# Spins down ONLY the external 8 TB USB HDD after 20 minutes (1200s) of inactivity.
+# -i 0 disables spindown by default so the internal M.2 OS SSD is never touched.
+# -s 1 resolves symlinks at runtime so hot-plugged USB drives are picked up automatically.
+
+START_HD_IDLE=true
+HD_IDLE_OPTS="-i 0 -s 1 -a /dev/disk/by-id/<USB_HDD_WWN> -i 1200 -c scsi"
