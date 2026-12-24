@@ -1,0 +1,56 @@
+# Chromebox Homelab (`chromebox1`)
+
+Documentation, configuration, and progress tracking for converting a repurposed Chromebox into a low-power Debian 13 homelab server.
+
+## Hardware & System Overview
+
+| Component | Details |
+| :--- | :--- |
+| **Board / Model** | Chromebox (`Wukong`) |
+| **Firmware** | `coreboot` / MrChromebox UEFI Full ROM (`MrChromebox-2606.1`, 07/14/2026) |
+| **CPU** | Intel Celeron 3865U @ 1.80 GHz (2 cores) |
+| **Memory** | 8 GB RAM (`7.7 GiB` usable) + `7.9 GiB` swap |
+| **OS Storage** | WD Blue SA510 M.2 2280 2 TB SSD (`ext4` on `/`, `vfat` on `/boot/efi`) |
+| **Operating System** | Debian GNU/Linux 13 (`trixie`) minimal (`6.12.122+deb13-amd64`) |
+| **Hostname / LAN** | `chromebox1` (`chromebox1.local`) on `192.168.1.0/24` |
+
+## Planned Roles & Services
+
+1. **Core Networking:** Gigabit Ethernet via unmanaged switch with a static LAN IP.
+2. **DNS & DHCP:** Pi-hole for network-wide ad/tracker blocking and LAN DHCP management.
+3. **Remote Access:** Tailscale mesh VPN for secure remote SSH and MagicDNS.
+4. **NAS:** Multi-drive external HDD enclosure with persistent UUID mounts and Samba/NFS shares.
+5. **Streaming:** Sunshine host + Moonlight client for remote desktop/game streaming.
+
+## Completed Milestones
+
+- [x] Disabled hardware write-protect (WP) on Chromebox.
+- [x] Dumped stock SPI flash twice (`backup1.bin`, `backup2.bin`) via CH341A and verified byte-for-byte with `cmp`.
+- [x] Preserved `RO_VPD` (MAC address / serial) with `cbfstool` and flashed MrChromebox UEFI Full ROM (`VERIFIED`).
+- [x] Installed Debian 13 (Trixie) minimal on the internal 2 TB M.2 SSD.
+- [x] Enabled mDNS (`avahi-daemon`) for `.local` discovery.
+- [x] Installed base admin/monitoring utilities and hardened the host (`ufw`, `fail2ban`, `unattended-upgrades`, SSH key auth).
+
+See [TODO.md](TODO.md) for the full phase-by-phase deployment checklist.
+
+## Repository Structure
+
+```text
+.
+├── README.md
+├── TODO.md
+├── .gitignore
+├── docs/
+│   ├── 01-firmware-flashing.md   # CH341A SPI flashing & MrChromebox UEFI setup
+│   └── 02-debian-base-setup.md   # Debian 13 minimal install, mDNS, UFW, Fail2ban, updates
+├── configs/
+│   ├── pihole/                   # Sanitized Pi-hole / Docker Compose configs
+│   ├── samba/                    # NAS share configs
+│   └── systemd/                  # Custom systemd units
+├── scripts/                      # Automation & maintenance scripts
+└── 2025/                         # Legacy homelab configs (Pi-hole blocklist)
+```
+
+## Security Hygiene
+
+Stock ROM dumps (`*.bin`, `*.rom`), VPD extractions, SSH keys, Tailscale auth keys, and `.env` files are excluded via `.gitignore` and must never be committed.

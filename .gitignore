@@ -1,0 +1,22 @@
+# Firmware dumps & ROM images (contain board-specific MAC/serial/VPD data)
+*.bin
+*.rom
+*.bak
+vpd*
+
+# Secrets, tokens & environment files
+.env
+.env.*
+*.env
+secrets/
+tailscale-key*
+*.key
+*.pem
+id_rsa*
+id_ed25519*
+
+# Local logs & temporary files
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
