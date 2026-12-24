@@ -36,6 +36,7 @@ Documentation, configuration, and progress tracking for converting a repurposed 
 - [x] Installed Docker Engine (`29.10.2`) and Docker Compose (`v5.8.1`), and initialized `/srv/docker/` for service stacks.
 - [x] Mounted 8 TB USB NTFS drive (`Archive`) persistently at `/mnt/nas` (`ntfs3`, `nofail`, `noatime`), configured 20-minute idle spindown (`hd-idle`), and deployed Samba (`\\192.168.1.10\Archive`) restricted to LAN via UFW.
 - [x] Deployed Jellyfin in Docker (`/srv/docker/jellyfin`) with read-only `/media` NAS mount and verified Intel Quick Sync (`iHD` VA-API) hardware transcoding.
+- [x] Installed and authenticated Tailscale (`1.106.6`) with `tailscale0` allowed in UFW for secure remote SSH, Samba, and Jellyfin access.
 
 See [TODO.md](TODO.md) for the full phase-by-phase deployment checklist.
 
@@ -50,7 +51,8 @@ See [TODO.md](TODO.md) for the full phase-by-phase deployment checklist.
 │   ├── 01-firmware-flashing.md   # CH341A SPI flashing & MrChromebox UEFI setup
 │   ├── 02-debian-base-setup.md   # Debian 13 minimal install, mDNS, UFW, Fail2ban, updates
 │   ├── 03-nas-and-samba.md       # 8 TB USB NTFS mount, hd-idle spindown, Samba LAN share
-│   └── 04-jellyfin.md            # Jellyfin Docker Compose & Intel Quick Sync setup
+│   ├── 04-jellyfin.md            # Jellyfin Docker Compose & Intel Quick Sync setup
+│   └── 05-tailscale.md           # Tailscale mesh VPN & UFW tailscale0 setup
 ├── configs/
 │   ├── network/                  # Sanitized network interface configs
 │   ├── pihole/                   # Sanitized Pi-hole Docker Compose configs

@@ -49,7 +49,8 @@ Progress tracker for `chromebox1` (Debian 13 Trixie).
 - [ ] Handle AT&T IPv6 DNS bypass (disable IPv6 on AT&T LAN or route IPv6 DNS through Pi-hole)
 - [ ] Verify client lease renewal and ad-blocking across LAN devices
 
-## Phase 6: Remote Access (Tailscale)
-- [ ] Install and authenticate Tailscale on `chromebox1`
-- [ ] Verify MagicDNS and remote SSH / Jellyfin / NAS / Pi-hole access
-- [ ] Optionally configure subnet router (`192.168.1.0/24`)
+## Phase 6: Remote Access (Tailscale) (Completed)
+- [x] Install (`1.106.6`) and authenticate Tailscale on `chromebox1`
+- [x] Allow `tailscale0` in UFW for remote SSH, Samba, and Jellyfin access
+- [ ] *(Recommended)* Disable key expiry for `chromebox1` in the Tailscale admin console
+- [ ] *(Optional)* Configure subnet router (`192.168.1.0/24`) if needed later
