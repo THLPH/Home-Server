@@ -15,35 +15,40 @@ Progress tracker for `chromebox1` (Debian 13 Trixie).
 - [x] Enable `unattended-upgrades` (verified with `--dry-run`)
 - [x] Configure SSH key-based authentication
 
-## Phase 1: Physical Infrastructure & Base Networking
-- [ ] Connect `chromebox1` (`eno0`) via Gigabit Ethernet to unmanaged switch
-- [ ] Configure static IPv4 address on `192.168.1.0/24` (disable Wi-Fi fallback or set Ethernet metric priority)
-- [ ] Verify network persistence across reboot
+## Phase 1: Wired Ethernet & Static IP
+- [ ] Configure `eno0` in `/etc/network/interfaces` with a static IPv4 on `192.168.1.0/24` (outside AT&T DHCP range `.64–.253`, e.g., `192.168.1.10`)
+- [ ] Verify Ethernet connectivity and disable Wi-Fi (`wlp2s0`) once confirmed
+- [ ] Verify persistence across reboot
 - [ ] Save sanitized network config to `configs/`
 
-## Phase 2: DNS & Core Network Control (Pi-hole + DHCP)
-- [ ] Deploy Pi-hole (Docker or native)
-- [ ] Configure upstream DNS (e.g., Quad9 / Cloudflare) and import blocklists (see `2025/PiHole/`)
-- [ ] Open required UFW rules (DNS `53/tcp+udp`, DHCP `67/udp`, Pi-hole web UI)
-- [ ] Configure Pi-hole DHCP range and static leases
-- [ ] Disable DHCP on main router immediately after enabling Pi-hole DHCP
-- [ ] Verify client lease renewal and DNS resolution across LAN
+## Phase 2: Docker & Docker Compose
+- [ ] Install Docker Engine and Docker Compose plugin from official Debian repo
+- [ ] Add admin user to `docker` group and verify with a test container
+- [ ] Create `/srv/docker/` (or `~/docker/`) layout for service stacks
 
-## Phase 3: Remote Administration & Mesh Networking (Tailscale)
-- [ ] Install and authenticate Tailscale on `chromebox1`
-- [ ] Verify MagicDNS and peer-to-peer SSH access
-- [ ] Optionally configure subnet router (`192.168.1.0/24`) and/or exit node
-
-## Phase 4: Storage & NAS Provisioning
-- [ ] Connect external multi-drive HDD enclosure
-- [ ] Inspect attached disks (`lsblk -f`, SMART health) before partitioning or formatting
-- [ ] Format/prepare storage drives (leave internal OS drive `/` untouched)
-- [ ] Configure persistent UUID mounts in `/etc/fstab` (with `nofail`)
-- [ ] Install and configure Samba (and/or NFS) shares + UFW rules
+## Phase 3: 8 TB USB NAS Provisioning
+- [x] Connect 8 TB Seagate HDD (`ST8000DM004`) via JMicron `JMS551` USB enclosure and verify detection (`/dev/sdb`, currently `ntfs`)
+- [ ] Confirm USB 3.0 port/cable for full transfer speeds (currently enumerated on USB 2.0 bus)
+- [ ] Inspect existing data on `/dev/sdb2` (`ntfs`) and decide whether to keep NTFS or reformat to `ext4` (leave internal OS drive `/` untouched)
+- [ ] Configure persistent UUID mount in `/etc/fstab` (with `nofail`)
+- [ ] Install and configure Samba shares + UFW rules (`445/tcp`)
 - [ ] Verify permissions and LAN read/write performance
 
-## Phase 5: Remote Streaming (Sunshine / Moonlight)
-- [ ] Install Sunshine and required dependencies on Debian 13
-- [ ] Configure virtual/dummy display or KMS/DRM capture permissions
-- [ ] Open required UFW ports for Sunshine/Moonlight (e.g., `47984-47990`, `48010`)
-- [ ] Pair Moonlight client and verify audio routing and latency
+## Phase 4: Media Streaming (Jellyfin)
+- [ ] Deploy Jellyfin via Docker Compose pointing to NAS media directories
+- [ ] Pass `/dev/dri` into the container for Intel Quick Sync (VA-API) hardware transcoding
+- [ ] Open UFW port `8096/tcp` for LAN playback
+- [ ] Verify playback and hardware transcoding from client devices
+
+## Phase 5: DNS & Core Network Control (Pi-hole + AT&T DHCP/IPv6)
+- [ ] Deploy Pi-hole via Docker Compose
+- [ ] Configure upstream DNS (e.g., Quad9 / Cloudflare) and add strong blocklists (e.g., Hagezi Multi PRO / OISD + `2025/PiHole/`)
+- [ ] Open required UFW rules (DNS `53/tcp+udp`, DHCP `67/udp`, Pi-hole web UI)
+- [ ] Configure Pi-hole DHCP range & static leases and disable DHCP on AT&T gateway
+- [ ] Handle AT&T IPv6 DNS bypass (disable IPv6 on AT&T LAN or route IPv6 DNS through Pi-hole)
+- [ ] Verify client lease renewal and ad-blocking across LAN devices
+
+## Phase 6: Remote Access (Tailscale)
+- [ ] Install and authenticate Tailscale on `chromebox1`
+- [ ] Verify MagicDNS and remote SSH / Jellyfin / NAS / Pi-hole access
+- [ ] Optionally configure subnet router (`192.168.1.0/24`)

@@ -8,19 +8,21 @@ Documentation, configuration, and progress tracking for converting a repurposed 
 | :--- | :--- |
 | **Board / Model** | Chromebox (`Wukong`) |
 | **Firmware** | `coreboot` / MrChromebox UEFI Full ROM (`MrChromebox-2606.1`, 07/14/2026) |
-| **CPU** | Intel Celeron 3865U @ 1.80 GHz (2 cores) |
+| **CPU** | Intel Celeron 3865U @ 1.80 GHz (2 cores, Intel HD Graphics 610 / Quick Sync) |
 | **Memory** | 8 GB RAM (`7.7 GiB` usable) + `7.9 GiB` swap |
 | **OS Storage** | WD Blue SA510 M.2 2280 2 TB SSD (`ext4` on `/`, `vfat` on `/boot/efi`) |
+| **NAS Storage** | Seagate BarraCuda 8 TB (`ST8000DM004`) in JMicron `JMS551` USB enclosure |
 | **Operating System** | Debian GNU/Linux 13 (`trixie`) minimal (`6.12.122+deb13-amd64`) |
-| **Hostname / LAN** | `chromebox1` (`chromebox1.local`) on `192.168.1.0/24` |
+| **Hostname / LAN** | `chromebox1` (`chromebox1.local`) on `192.168.1.0/24` (gateway `192.168.1.254`) |
 
 ## Planned Roles & Services
 
-1. **Core Networking:** Gigabit Ethernet via unmanaged switch with a static LAN IP.
-2. **DNS & DHCP:** Pi-hole for network-wide ad/tracker blocking and LAN DHCP management.
-3. **Remote Access:** Tailscale mesh VPN for secure remote SSH and MagicDNS.
-4. **NAS:** Multi-drive external HDD enclosure with persistent UUID mounts and Samba/NFS shares.
-5. **Streaming:** Sunshine host + Moonlight client for remote desktop/game streaming.
+1. **Core Networking:** Gigabit Ethernet (`eno0`) via unmanaged switch with a static LAN IP.
+2. **Container Platform:** Docker Engine & Docker Compose for reproducible services.
+3. **NAS Storage:** Persistent UUID mount for the 8 TB USB HDD shared over Samba.
+4. **Media Streaming:** Jellyfin (Docker) with Intel Quick Sync hardware transcoding for LAN/remote playback.
+5. **DNS & DHCP:** Pi-hole (Docker) for network-wide ad/tracker blocking and LAN DHCP management (with AT&T gateway IPv6/DHCP handling).
+6. **Remote Access:** Tailscale mesh VPN for secure remote SSH, NAS, Jellyfin, and Pi-hole access.
 
 ## Completed Milestones
 
@@ -44,7 +46,8 @@ See [TODO.md](TODO.md) for the full phase-by-phase deployment checklist.
 │   ├── 01-firmware-flashing.md   # CH341A SPI flashing & MrChromebox UEFI setup
 │   └── 02-debian-base-setup.md   # Debian 13 minimal install, mDNS, UFW, Fail2ban, updates
 ├── configs/
-│   ├── pihole/                   # Sanitized Pi-hole / Docker Compose configs
+│   ├── pihole/                   # Sanitized Pi-hole Docker Compose configs
+│   ├── jellyfin/                 # Sanitized Jellyfin Docker Compose configs
 │   ├── samba/                    # NAS share configs
 │   └── systemd/                  # Custom systemd units
 ├── scripts/                      # Automation & maintenance scripts
