@@ -41,13 +41,12 @@ Progress tracker for `chromebox1` (Debian 13 Trixie).
 - [x] Open UFW port `8096/tcp` for LAN playback (`192.168.1.0/24`)
 - [ ] Complete Jellyfin web wizard (`http://192.168.1.10:8096`), enable Intel QuickSync/VAAPI in Dashboard → Transcoding, and add media libraries
 
-## Phase 5: DNS & Core Network Control (Pi-hole + AT&T DHCP/IPv6)
-- [ ] Deploy Pi-hole via Docker Compose
-- [ ] Configure upstream DNS (e.g., Quad9 / Cloudflare) and add strong blocklists (e.g., Hagezi Multi PRO / OISD + `2025/PiHole/`)
-- [ ] Open required UFW rules (DNS `53/tcp+udp`, DHCP `67/udp`, Pi-hole web UI)
-- [ ] Configure Pi-hole DHCP range & static leases and disable DHCP on AT&T gateway
-- [ ] Handle AT&T IPv6 DNS bypass (disable IPv6 on AT&T LAN or route IPv6 DNS through Pi-hole)
-- [ ] Verify client lease renewal and ad-blocking across LAN devices
+## Phase 5: DNS & Core Network Control (AdGuard Home + AT&T DHCP/IPv6)
+- [x] Deploy AdGuard Home via Docker Compose (`/srv/docker/adguardhome`, `network_mode: host`)
+- [x] Open required UFW rules (DNS `53/tcp+udp`, DHCP `67/udp` on `eno0`, Web UI `80/tcp`, Setup `3000/tcp`)
+- [ ] Complete AdGuard Home setup wizard (`http://192.168.1.10:3000`), set encrypted upstream DNS, and enable HaGeZi Multi PRO blocklist
+- [ ] Enable AdGuard Home DHCP (`192.168.1.64–250`, gateway `192.168.1.254`) and disable DHCP + LAN IPv6 on AT&T gateway (`http://192.168.1.254`)
+- [ ] Verify client lease renewal and ad-blocking across LAN devices (and optionally set Tailscale Global Nameserver)
 
 ## Phase 6: Remote Access (Tailscale) (Completed)
 - [x] Install (`1.106.6`) and authenticate Tailscale on `chromebox1`

@@ -21,7 +21,7 @@ Documentation, configuration, and progress tracking for converting a repurposed 
 2. **Container Platform:** Docker Engine & Docker Compose for reproducible services.
 3. **NAS Storage:** Persistent UUID mount for the 8 TB USB HDD shared over Samba.
 4. **Media Streaming:** Jellyfin (Docker) with Intel Quick Sync hardware transcoding for LAN/remote playback.
-5. **DNS & DHCP:** Pi-hole (Docker) for network-wide ad/tracker blocking and LAN DHCP management (with AT&T gateway IPv6/DHCP handling).
+5. **DNS & DHCP:** AdGuard Home (Docker, host networking) for network-wide ad/tracker blocking and LAN DHCP management (with AT&T gateway IPv6/DHCP handling).
 6. **Remote Access:** Tailscale mesh VPN for secure remote SSH, NAS, Jellyfin, and Pi-hole access.
 
 ## Completed Milestones
@@ -37,6 +37,7 @@ Documentation, configuration, and progress tracking for converting a repurposed 
 - [x] Mounted 8 TB USB NTFS drive (`Archive`) persistently at `/mnt/nas` (`ntfs3`, `nofail`, `noatime`), configured 20-minute idle spindown (`hd-idle`), and deployed Samba (`\\192.168.1.10\Archive`) restricted to LAN via UFW.
 - [x] Deployed Jellyfin in Docker (`/srv/docker/jellyfin`) with read-only `/media` NAS mount and verified Intel Quick Sync (`iHD` VA-API) hardware transcoding.
 - [x] Installed and authenticated Tailscale (`1.106.6`) with `tailscale0` allowed in UFW for secure remote SSH, Samba, and Jellyfin access.
+- [x] Deployed AdGuard Home in Docker (`/srv/docker/adguardhome`, `network_mode: host`) with LAN DNS/DHCP/UI UFW rules.
 
 See [TODO.md](TODO.md) for the full phase-by-phase deployment checklist.
 
@@ -52,10 +53,11 @@ See [TODO.md](TODO.md) for the full phase-by-phase deployment checklist.
 │   ├── 02-debian-base-setup.md   # Debian 13 minimal install, mDNS, UFW, Fail2ban, updates
 │   ├── 03-nas-and-samba.md       # 8 TB USB NTFS mount, hd-idle spindown, Samba LAN share
 │   ├── 04-jellyfin.md            # Jellyfin Docker Compose & Intel Quick Sync setup
-│   └── 05-tailscale.md           # Tailscale mesh VPN & UFW tailscale0 setup
+│   ├── 05-tailscale.md           # Tailscale mesh VPN & UFW tailscale0 setup
+│   └── 06-adguardhome.md         # AdGuard Home DNS/DHCP & AT&T handover notes
 ├── configs/
 │   ├── network/                  # Sanitized network interface configs
-│   ├── pihole/                   # Sanitized Pi-hole Docker Compose configs
+│   ├── adguardhome/              # Sanitized AdGuard Home Docker Compose configs
 │   ├── jellyfin/                 # Sanitized Jellyfin Docker Compose configs
 │   ├── samba/                    # NAS share configs
 │   └── systemd/                  # Custom systemd units
