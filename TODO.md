@@ -15,16 +15,16 @@ Progress tracker for `chromebox1` (Debian 13 Trixie).
 - [x] Enable `unattended-upgrades` (verified with `--dry-run`)
 - [x] Configure SSH key-based authentication
 
-## Phase 1: Wired Ethernet & Static IP
+## Phase 1: Wired Ethernet & Static IP (Completed)
 - [x] Configure `eno0` in `/etc/network/interfaces.d/eno0` with static IPv4 `192.168.1.10/24` (1 Gbps, outside AT&T DHCP range `.64–.253`)
 - [x] Verify Ethernet SSH connectivity and disable Wi-Fi (`wlp2s0`)
-- [ ] Verify network persistence across reboot
+- [x] Verify network persistence across reboot
 - [x] Save sanitized network config to `configs/network/eno0`
 
-## Phase 2: Docker & Docker Compose
-- [ ] Install Docker Engine and Docker Compose plugin from official Debian repo
-- [ ] Add admin user to `docker` group and verify with a test container
-- [ ] Create `/srv/docker/` (or `~/docker/`) layout for service stacks
+## Phase 2: Docker & Docker Compose (Completed)
+- [x] Install Docker Engine (`29.10.2`) and Docker Compose plugin (`v5.8.1`) from official Debian repo
+- [x] Add admin user to `docker` group and verify with `hello-world` container
+- [x] Create `/srv/docker/{pihole,jellyfin}` layout for service stacks
 
 ## Phase 3: 8 TB USB NAS Provisioning
 - [x] Connect 8 TB Seagate HDD (`ST8000DM004`) via JMicron `JMS551` USB enclosure and verify detection (`/dev/sdb`, currently `ntfs`)

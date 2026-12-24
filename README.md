@@ -33,6 +33,7 @@ Documentation, configuration, and progress tracking for converting a repurposed 
 - [x] Enabled mDNS (`avahi-daemon`) for `.local` discovery.
 - [x] Installed base admin/monitoring utilities and hardened the host (`ufw`, `fail2ban`, `unattended-upgrades`, SSH key auth).
 - [x] Configured wired Gigabit Ethernet (`eno0`) with static IP `192.168.1.10/24` and disabled Wi-Fi (`wlp2s0`).
+- [x] Installed Docker Engine (`29.10.2`) and Docker Compose (`v5.8.1`), and initialized `/srv/docker/` for service stacks.
 
 See [TODO.md](TODO.md) for the full phase-by-phase deployment checklist.
 
